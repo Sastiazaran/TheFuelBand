@@ -4,63 +4,178 @@ export const site = {
   url: "https://thefuelband.vercel.app",
   logo: "/brand/the-fuel-logo.png",
   wordmark: "/brand/the-fuel-logo-transparent.png",
+  bandPhoto: {
+    src: "/band/band-bw.jpg",
+    width: 1500,
+    height: 1500,
+  },
   hero: {
     video: "/hero/loop.mp4",
     poster: "/hero/loop-poster.jpg",
   },
   instagramReelUrl: "https://www.instagram.com/thefuel.official/",
+  liveVideo: {
+    id: "-t7kfHpTJoM",
+    title: "The Fuel - Don't Disappoint Me (LIVE VIDEO)",
+    watchUrl: "https://www.youtube.com/watch?v=-t7kfHpTJoM",
+    embedUrl: "https://www.youtube-nocookie.com/embed/-t7kfHpTJoM",
+  },
   socials: {
     instagram: "https://www.instagram.com/thefuel.official/",
     x: "https://x.com/thefuel_oficial",
     tiktok: "https://www.tiktok.com/@thefuel_official",
     spotify: "https://open.spotify.com/artist/2Lm2TP2aGGUfqoWxZlaqYw",
+    youtube: "https://www.youtube.com/watch?v=-t7kfHpTJoM",
   },
+  featuredSingleId: "devils-girl",
   singles: [
+    {
+      id: "devils-girl",
+      title: "Devil's Girl",
+      status: "out" as const,
+      featured: true,
+      cover: "/covers/devils-girl.jpg",
+      href: "https://open.spotify.com/track/3XW1uxz8yEx1MIKExsifar",
+      links: {
+        spotify: "https://open.spotify.com/track/3XW1uxz8yEx1MIKExsifar",
+        apple: "https://music.apple.com/mx/album/devils-girl-single/6835399132",
+        youtube: "https://music.youtube.com/watch?v=H8kxn1Kt790",
+      },
+    },
     {
       id: "get-away",
       title: "Get Away",
       status: "out" as const,
+      featured: false,
       cover: "/covers/get-away.jpg",
       href: "https://open.spotify.com/album/0kuGpYTfuaYe4k32I0WfcW",
+      links: {
+        spotify: "https://open.spotify.com/album/0kuGpYTfuaYe4k32I0WfcW",
+      },
     },
     {
       id: "dont-disappoint-me",
       title: "Don’t Disappoint Me",
       status: "out" as const,
+      featured: false,
       cover: "/covers/dont-disappoint-me.jpg",
       href: "https://open.spotify.com/album/0om2kKzvFMzerQoO1LWj99",
+      links: {
+        spotify: "https://open.spotify.com/album/0om2kKzvFMzerQoO1LWj99",
+      },
+    },
+  ],
+  members: [
+    {
+      id: "asti",
+      name: "Asti",
+      src: "/band/asti-profile.jpg",
+      width: 1080,
+      height: 1080,
     },
     {
-      id: "the-girl-who-likes-rock-and-roll",
-      title: "The Girl Who Likes Rock and Roll",
-      status: "next" as const,
-      cover: null,
-      href: null,
+      id: "ati",
+      name: "Ati",
+      src: "/band/ati-drums-red.jpg",
+      width: 1400,
+      height: 934,
+    },
+    {
+      id: "beto",
+      name: "Beto",
+      src: "/band/beto-bass.jpg",
+      width: 2000,
+      height: 1333,
+    },
+    {
+      id: "alan",
+      name: "Alan",
+      src: "/band/alan-jackson-studio.jpg",
+      width: 1400,
+      height: 934,
     },
   ],
 } as const;
 
 export const galleryItems = [
-  { id: "get-away", src: "/covers/get-away.jpg", featured: true },
   {
-    id: "dont-disappoint-me",
-    src: "/covers/dont-disappoint-me.jpg",
+    id: "band-bw",
+    src: "/gallery/band-bw.jpg",
+    width: 1500,
+    height: 1500,
+    group: true,
     featured: true,
   },
-  { id: "guitar", src: "/gallery/guitar.jpg", featured: false },
-  { id: "bass", src: "/gallery/bass.jpg", featured: false },
-  { id: "drums", src: "/gallery/drums.jpg", featured: false },
-  { id: "vocals", src: "/gallery/vocals.jpg", featured: false },
-  { id: "redline", src: "/gallery/redline.jpg", featured: false },
-  { id: "sunset-run", src: "/gallery/sunset-run.jpg", featured: false },
-  { id: "plate", src: "/gallery/plate.jpg", featured: false },
-  { id: "horizon", src: "/gallery/horizon.jpg", featured: false },
+  {
+    id: "band-wall",
+    src: "/gallery/band-wall.jpg",
+    width: 2000,
+    height: 1333,
+    group: true,
+    featured: true,
+  },
+  {
+    id: "band-graffiti-lineup",
+    src: "/gallery/band-graffiti-lineup.jpg",
+    width: 2000,
+    height: 1333,
+    group: true,
+    featured: true,
+  },
+  {
+    id: "band-graffiti-group",
+    src: "/gallery/band-graffiti-group.jpg",
+    width: 2000,
+    height: 1333,
+    group: true,
+    featured: false,
+  },
+  {
+    id: "band-graffiti-fun",
+    src: "/gallery/band-graffiti-fun.jpg",
+    width: 2000,
+    height: 1333,
+    group: true,
+    featured: false,
+  },
+  {
+    id: "live-bassist",
+    src: "/gallery/live-bassist.jpg",
+    width: 1333,
+    height: 2000,
+    group: false,
+    featured: true,
+  },
+  {
+    id: "live-bassist-mic",
+    src: "/gallery/live-bassist-mic.jpg",
+    width: 1333,
+    height: 2000,
+    group: false,
+    featured: false,
+  },
+  {
+    id: "live-guitarist",
+    src: "/gallery/live-guitarist.jpg",
+    width: 1333,
+    height: 2000,
+    group: false,
+    featured: false,
+  },
+  {
+    id: "live-guitarist-dark",
+    src: "/gallery/live-guitarist-dark.jpg",
+    width: 2000,
+    height: 1333,
+    group: false,
+    featured: false,
+  },
 ] as const;
 
 export type GalleryId = (typeof galleryItems)[number]["id"];
+export type MemberId = (typeof site.members)[number]["id"];
+export type SingleId = (typeof site.singles)[number]["id"];
 
-export type GalleryItem = {
-  id: GalleryId;
-  src: string;
-  featured: boolean;
-};
+export type GalleryItem = (typeof galleryItems)[number];
+export type Member = (typeof site.members)[number];
+export type Single = (typeof site.singles)[number];

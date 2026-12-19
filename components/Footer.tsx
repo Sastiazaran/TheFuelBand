@@ -10,6 +10,8 @@ export function Footer({ t }: { t: FooterCopy }) {
     { href: site.socials.instagram, label: "Instagram" },
     { href: site.socials.x, label: "X" },
     { href: site.socials.tiktok, label: "TikTok" },
+    { href: site.socials.spotify, label: "Spotify" },
+    { href: site.socials.youtube, label: "YouTube" },
   ];
 
   return (

@@ -29,6 +29,8 @@ export default async function GalleryPage({
             items={galleryItems}
             captions={t.galleryCaptions}
             closeLabel={t.gallery.close}
+            previousLabel={t.gallery.previous}
+            nextLabel={t.gallery.next}
           />
         </div>
       </div>

@@ -50,18 +50,18 @@ export async function generateMetadata({
       locale: locale === "es" ? "es_ES" : "en_US",
       images: [
         {
-          url: site.logo,
-          width: 616,
-          height: 616,
-          alt: site.name,
+          url: site.bandPhoto.src,
+          width: site.bandPhoto.width,
+          height: site.bandPhoto.height,
+          alt: t.about.photoAlt,
         },
       ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: t.meta.title,
       description: t.meta.description,
-      images: [site.logo],
+      images: [site.bandPhoto.src],
     },
     icons: {
       icon: site.logo,
