@@ -104,13 +104,13 @@ export function GalleryGrid({
               event.stopPropagation();
               showPrev();
             }}
-            className="font-headline absolute left-3 top-1/2 z-10 -translate-y-1/2 border border-white/20 bg-asphalt px-4 py-3 text-2xl leading-none text-bone md:left-6"
+            className="font-headline absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 border border-white/20 bg-asphalt px-4 py-3 text-2xl leading-none text-bone md:left-6 md:block"
             aria-label={previousLabel}
           >
             ‹
           </button>
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col items-center"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col items-center px-2 md:px-16"
             onClick={(event) => event.stopPropagation()}
           >
             <Image
@@ -118,7 +118,7 @@ export function GalleryGrid({
               alt={captions[active.id]}
               width={active.width}
               height={active.height}
-              className="h-auto max-h-[80vh] w-auto max-w-full object-contain"
+              className="h-auto max-h-[72vh] w-auto max-w-full object-contain md:max-h-[80vh]"
               sizes="100vw"
             />
             <p className="font-headline mt-3 text-center text-xs text-bone">
@@ -127,13 +127,31 @@ export function GalleryGrid({
             <p className="font-headline mt-2 text-[10px] text-muted">
               {open + 1} / {items.length}
             </p>
-            <button
-              type="button"
-              onClick={close}
-              className="font-headline mt-4 text-xs text-ember"
-            >
-              {closeLabel}
-            </button>
+            <div className="mt-4 flex items-center gap-6">
+              <button
+                type="button"
+                onClick={showPrev}
+                className="font-headline border border-white/20 bg-asphalt px-4 py-2 text-2xl leading-none text-bone md:hidden"
+                aria-label={previousLabel}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={close}
+                className="font-headline text-xs text-ember"
+              >
+                {closeLabel}
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                className="font-headline border border-white/20 bg-asphalt px-4 py-2 text-2xl leading-none text-bone md:hidden"
+                aria-label={nextLabel}
+              >
+                ›
+              </button>
+            </div>
           </div>
           <button
             type="button"
@@ -141,7 +159,7 @@ export function GalleryGrid({
               event.stopPropagation();
               showNext();
             }}
-            className="font-headline absolute right-3 top-1/2 z-10 -translate-y-1/2 border border-white/20 bg-asphalt px-4 py-3 text-2xl leading-none text-bone md:right-6"
+            className="font-headline absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 border border-white/20 bg-asphalt px-4 py-3 text-2xl leading-none text-bone md:right-6 md:block"
             aria-label={nextLabel}
           >
             ›
