@@ -39,12 +39,13 @@ export function Reveal({
     : undefined;
 
   return (
-    <div
-      ref={ref}
-      className={`reveal-${variant} ${on ? "is-in" : ""} ${className}`}
-      style={style}
-    >
-      {children}
+    <div ref={ref} className={className}>
+      <div
+        className={`reveal-${variant} ${on ? "is-in" : ""}`}
+        style={style}
+      >
+        {children}
+      </div>
     </div>
   );
 }

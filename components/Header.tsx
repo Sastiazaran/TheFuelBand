@@ -10,6 +10,7 @@ import { site } from "@/lib/site";
 type NavCopy = {
   home: string;
   music: string;
+  live: string;
   about: string;
   gallery: string;
   skip: string;
@@ -33,6 +34,7 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
   const leftLinks = [
     { href: `/${locale}`, label: t.home },
     { href: `/${locale}#music`, label: t.music },
+    { href: `/${locale}#live`, label: t.live },
   ];
   const rightLinks = [
     { href: `/${locale}#about`, label: t.about },
@@ -57,13 +59,15 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled || open
-          ? "border-b border-white/10 bg-ink/92 backdrop-blur-sm"
-          : "bg-gradient-to-b from-ink/80 to-transparent"
+        open
+          ? "border-b border-white/10 bg-ink"
+          : scrolled
+            ? "border-b border-white/10 bg-ink/92 backdrop-blur-sm"
+            : "bg-gradient-to-b from-ink/80 to-transparent"
       }`}
     >
       <div className="relative mx-auto grid h-16 max-w-6xl grid-cols-3 items-center px-6 md:h-20">
-        <nav className="col-start-1 hidden items-center justify-end gap-8 pr-6 md:flex">
+        <nav className="col-start-1 hidden items-center justify-end gap-5 pr-4 md:flex lg:gap-8 lg:pr-6">
           {leftLinks.map((link) => (
             <Link
               key={link.href}
@@ -91,7 +95,7 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
           />
         </Link>
 
-        <div className="col-start-3 hidden items-center justify-start gap-8 pl-6 md:flex">
+        <div className="col-start-3 hidden items-center justify-start gap-5 pl-4 md:flex lg:gap-8 lg:pl-6">
           {rightLinks.map((link) => (
             <Link
               key={link.href}
@@ -123,8 +127,8 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
       </div>
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex flex-col bg-ink md:hidden">
-          <div className="flex h-16 items-center justify-between px-6">
+        <div className="fixed inset-0 z-[60] flex flex-col bg-ink md:hidden">
+          <div className="flex h-16 shrink-0 items-center justify-between px-6">
             <Link href={`/${locale}`} onClick={() => setOpen(false)} aria-label={site.name}>
               <Image
                 src={site.wordmark}
@@ -143,13 +147,13 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
               {t.close}
             </button>
           </div>
-          <nav className="flex flex-1 flex-col items-center justify-center gap-8">
+          <nav className="flex flex-1 flex-col items-center justify-center gap-6 px-6 pb-10">
             {allLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="font-display text-6xl text-bone hover:text-ember"
+                className="font-display text-5xl text-bone hover:text-ember"
               >
                 {link.label}
               </Link>
@@ -160,7 +164,7 @@ export function Header({ locale, t }: { locale: Locale; t: NavCopy }) {
                 setOpen(false);
                 switchLocale(other);
               }}
-              className="font-headline mt-4 text-sm text-sunset"
+              className="font-headline mt-2 text-sm text-sunset"
             >
               {other.toUpperCase()}
             </button>
