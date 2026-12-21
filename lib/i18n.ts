@@ -1,4 +1,4 @@
-import type { GalleryId, MemberId } from "@/lib/site";
+import type { GalleryId, LatestVideoId, MemberId } from "@/lib/site";
 import type { Locale } from "@/lib/locales";
 
 const galleryCaptions = {
@@ -55,6 +55,37 @@ const memberAlts = {
     alan: "Alan, guitarrista de THE FUEL",
   },
 } satisfies Record<Locale, Record<MemberId, string>>;
+
+const reelItems = {
+  en: {
+    "day-2": {
+      label: "Day 2",
+      alt: "THE FUEL Day 2 reel still",
+    },
+    "day-1": {
+      label: "Day 1",
+      alt: "THE FUEL Day 1 reel still",
+    },
+    "new-short": {
+      label: "New short",
+      alt: "THE FUEL new short still",
+    },
+  },
+  es: {
+    "day-2": {
+      label: "Día 2",
+      alt: "Still del reel Día 2 de THE FUEL",
+    },
+    "day-1": {
+      label: "Día 1",
+      alt: "Still del reel Día 1 de THE FUEL",
+    },
+    "new-short": {
+      label: "Nuevo short",
+      alt: "Still del short nuevo de THE FUEL",
+    },
+  },
+} satisfies Record<Locale, Record<LatestVideoId, { label: string; alt: string }>>;
 
 export const dictionaries = {
   en: {
@@ -113,10 +144,14 @@ export const dictionaries = {
     },
     reel: {
       index: "04",
-      kicker: "Instagram",
+      kicker: "Reels",
       title: "Latest reel",
-      body: "Fresh heat from @thefuel.official.",
-      cta: "Watch the reel",
+      body: "Day 2, Day 1, and a new short.",
+      cta: "Follow on Instagram",
+      featured: "Featured",
+      watchInstagram: "Watch on Instagram",
+      watchYoutube: "Watch on YouTube",
+      items: reelItems.en,
     },
     gallery: {
       index: "05",
@@ -196,10 +231,14 @@ export const dictionaries = {
     },
     reel: {
       index: "04",
-      kicker: "Instagram",
-      title: "Último reel",
-      body: "Fuego nuevo de @thefuel.official.",
-      cta: "Ver el reel",
+      kicker: "Reels",
+      title: "Nuevo reel",
+      body: "Día 2, Día 1 y un short nuevo.",
+      cta: "Seguir en Instagram",
+      featured: "Destacado",
+      watchInstagram: "Ver en Instagram",
+      watchYoutube: "Ver en YouTube",
+      items: reelItems.es,
     },
     gallery: {
       index: "05",
