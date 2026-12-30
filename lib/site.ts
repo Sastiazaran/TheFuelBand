@@ -14,6 +14,35 @@ export const site = {
     poster: "/hero/loop-poster.jpg",
   },
   instagramReelUrl: "https://www.instagram.com/thefuel.official/",
+  latestVideos: [
+    {
+      id: "day-2",
+      platform: "instagram",
+      href: "https://www.instagram.com/thefuel.official/reel/DhBhOzgvcUb/",
+      poster: "/reels/day-2.jpg",
+      width: 360,
+      height: 640,
+      featured: true,
+    },
+    {
+      id: "day-1",
+      platform: "instagram",
+      href: "https://www.instagram.com/thefuel.official/reel/Dg8XoTaPvee/",
+      poster: "/reels/day-1.jpg",
+      width: 360,
+      height: 640,
+      featured: false,
+    },
+    {
+      id: "new-short",
+      platform: "youtube",
+      href: "https://www.youtube.com/shorts/GQcV5yuxwPc",
+      poster: "/reels/new-short.jpg",
+      width: 1080,
+      height: 1920,
+      featured: false,
+    },
+  ],
   liveVideo: {
     id: "-t7kfHpTJoM",
     title: "The Fuel - Don't Disappoint Me (LIVE VIDEO)",
@@ -175,6 +204,8 @@ export const galleryItems = [
 export type GalleryId = (typeof galleryItems)[number]["id"];
 export type MemberId = (typeof site.members)[number]["id"];
 export type SingleId = (typeof site.singles)[number]["id"];
+export type LatestVideoId = (typeof site.latestVideos)[number]["id"];
+export type LatestVideo = (typeof site.latestVideos)[number];
 
 export type GalleryItem = (typeof galleryItems)[number];
 export type Member = (typeof site.members)[number];
